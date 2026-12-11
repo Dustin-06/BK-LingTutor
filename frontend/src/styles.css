@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --color-slate-50: #f1f1ed;
+  --color-slate-100: #fafaf8;
+  --color-slate-200: #ddddd7;
+  --color-slate-300: #d2d2ca;
+  --color-slate-400: #71716b;
+  --color-slate-500: #62625d;
+  --color-slate-600: #50504c;
+  --color-slate-700: #43433e;
+  --color-slate-800: #32322f;
+  --color-slate-900: #232321;
+  --color-slate-950: #232321;
+  --color-blue-50: #f7ede8;
+  --color-blue-100: #f2e0d6;
+  --color-blue-200: #dfb9aa;
+  --color-blue-600: #9a392a;
+  --color-blue-700: #9a392a;
+  --color-blue-800: #792c21;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-100 font-sans text-slate-900 antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid #9a392a;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .app-shell-header {
+    @apply mx-auto grid min-h-[68px] max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-6 xl:px-[88px];
+  }
+  .app-shell-nav {
+    @apply flex items-center justify-center gap-2 overflow-x-auto whitespace-nowrap;
+  }
+  .app-shell-content {
+    @apply mx-auto max-w-[1280px] px-4 py-6 sm:px-6 xl:px-[88px] xl:py-[29px];
+  }
+  .brand-mark {
+    @apply inline-grid h-8 w-8 place-items-center rounded-md bg-slate-950 text-xs font-bold text-white;
+  }
+  .role-select {
+    @apply rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700;
+  }
+  .nav-link {
+    @apply rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-950;
+  }
+  .nav-link-active {
+    @apply bg-slate-50 font-semibold text-slate-950;
+  }
+  .card {
+    @apply rounded-lg border border-slate-200 bg-white;
+  }
+  .page-heading {
+    @apply text-[1.75rem] leading-tight font-bold tracking-tight text-slate-950 lg:text-4xl;
+  }
+  .field {
+    @apply flex min-w-0 flex-col gap-1.5 text-sm;
+  }
+  .field > span {
+    @apply text-xs font-semibold text-slate-600;
+  }
+  .field :is(input, select, textarea) {
+    @apply min-h-[42px] min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-blue-700 disabled:bg-slate-100;
+  }
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .button-primary {
+    @apply bg-blue-700 text-white hover:bg-blue-800;
+  }
+  .button-secondary {
+    @apply border border-slate-200 bg-white text-blue-700 hover:bg-blue-50;
+  }
+  .button-danger {
+    @apply bg-blue-800 text-white hover:bg-slate-950;
+  }
+  .row-action {
+    @apply rounded-md px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .row-action-danger {
+    @apply text-rose-700 hover:bg-rose-50 hover:text-rose-800;
+  }
+  .notice-error {
+    @apply rounded-md border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800;
+  }
+}
+
+@media (max-width: 850px) {
+  .app-shell-header { grid-template-columns: 1fr auto; padding-top: .625rem; padding-bottom: .625rem; }
+  .app-shell-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+}
+
+dialog {
+  border-radius: 8px;
+}
+
+@layer components {
+  .tutor-result {
+    @apply grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-6;
+  }
+}
